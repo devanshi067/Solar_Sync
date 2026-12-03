@@ -1,0 +1,37 @@
+:root {
+    --solar-navy: #101B32;
+    --solar-secondary: #1B2942;
+    --solar-amber: #F59E0B;
+    --solar-background: #F5F6F8;
+    --solar-muted: #64748b;
+}
+
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--solar-background); color: var(--solar-navy); font-family: "Segoe UI", Arial, sans-serif; }
+.navbar-solar { background: var(--solar-navy); box-shadow: 0 2px 12px rgba(16, 27, 50, .18); }
+.navbar-solar .navbar-brand, .navbar-solar .nav-link { color: #fff !important; }
+.navbar-solar .nav-link { padding: .8rem .7rem; }
+.navbar-solar .nav-link:hover { color: var(--solar-amber) !important; }
+.brand-mark { color: var(--solar-amber); font-weight: 800; }
+.body-content { min-height: calc(100vh - 180px); padding-top: 2rem; padding-bottom: 3rem; }
+.hero { background: linear-gradient(120deg, var(--solar-navy), var(--solar-secondary)); border-radius: 1.25rem; color: #fff; padding: 4.5rem 3rem; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; }
+.text-amber { color: var(--solar-amber); }
+.section-title { font-weight: 800; margin-bottom: .75rem; }
+.section-lead { color: var(--solar-muted); max-width: 700px; }
+.card-solar { background: #fff; border: 0; border-radius: 1rem; box-shadow: 0 8px 24px rgba(16, 27, 50, .08); height: 100%; padding: 1.5rem; }
+.btn-solar { background: var(--solar-amber); border: 1px solid var(--solar-amber); border-radius: 999px; color: var(--solar-navy); font-weight: 700; padding: .7rem 1.35rem; }
+.btn-solar:hover { background: #d97706; border-color: #d97706; color: #fff; }
+.btn-outline-solar { border: 1px solid var(--solar-amber); border-radius: 999px; color: var(--solar-amber); font-weight: 700; padding: .7rem 1.35rem; }
+.btn-outline-solar:hover { background: var(--solar-amber); color: var(--solar-navy); }
+.icon-box { align-items: center; background: #fff7e6; border-radius: .8rem; color: #b45309; display: flex; font-size: 1.5rem; height: 3.25rem; justify-content: center; margin-bottom: 1rem; width: 3.25rem; }
+.form-control { border-radius: .65rem; border: 1px solid #d5dbe5; max-width: none; padding: .7rem .85rem; }
+.form-control:focus { border-color: var(--solar-amber); box-shadow: 0 0 0 .2rem rgba(245, 158, 11, .2); }
+.validation-error { color: #b91c1c; display: block; font-size: .86rem; margin-top: .25rem; }
+.alert { border-radius: .75rem; }
+.site-footer { background: var(--solar-navy); color: #dbe3f0; padding: 2rem 0; }
+.site-footer a { color: #fff; }
+.step-number { align-items: center; background: var(--solar-amber); border-radius: 50%; color: var(--solar-navy); display: flex; font-weight: 800; height: 2.5rem; justify-content: center; margin-bottom: 1rem; width: 2.5rem; }
+.faq-question { background: #fff; border: 0; color: var(--solar-navy); cursor: pointer; font-weight: 700; padding: 1rem; text-align: left; width: 100%; }
+.faq-answer { color: var(--solar-muted); padding: 0 1rem 1rem; }
+@media (max-width: 767px) { .hero { padding: 3rem 1.5rem; } .body-content { padding-top: 1rem; } }

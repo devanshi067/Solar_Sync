@@ -1,44 +1,66 @@
-﻿<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="SolarSync._Default" %>
+﻿<%@ Page Title="Home" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="SolarSync._Default" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
-
     <main>
-        <section class="row" aria-labelledby="aspnetTitle">
-            <h1 id="aspnetTitle">ASP.NET</h1>
-            <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS, and JavaScript.</p>
-            <p><a href="http://www.asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
+        <section class="hero mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <p class="text-amber fw-bold">CLEAN ENERGY, MADE SIMPLE</p>
+                    <h1>Power your future with solar.</h1>
+                    <p class="lead">SolarSync connects you with practical solar installation and energy management for a brighter, more sustainable tomorrow.</p>
+                    <a class="btn btn-solar me-2" href="Register.aspx">Get started</a>
+                    <a class="btn btn-outline-solar" href="Contact.aspx">Talk to our team</a>
+                </div>
+                <div class="col-lg-5 mt-4 mt-lg-0">
+                    <div class="card-solar text-center">
+                        <div class="display-1 text-amber">&#9728;</div>
+                        <h3>Smarter energy starts here</h3>
+                        <p class="mb-0">Plan, install, and manage your solar journey with one trusted partner.</p>
+                    </div>
+                </div>
+            </div>
         </section>
-
-        <div class="row">
-            <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-                <h2 id="gettingStartedTitle">Getting started</h2>
-                <p>
-                    ASP.NET Web Forms lets you build dynamic websites using a familiar drag-and-drop, event-driven model.
-                A design surface and hundreds of controls and components let you rapidly build sophisticated, powerful UI-driven sites with data access.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301948">Learn more &raquo;</a>
-                </p>
-            </section>
-            <section class="col-md-4" aria-labelledby="librariesTitle">
-                <h2 id="librariesTitle">Get more libraries</h2>
-                <p>
-                    NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301949">Learn more &raquo;</a>
-                </p>
-            </section>
-            <section class="col-md-4" aria-labelledby="hostingTitle">
-                <h2 id="hostingTitle">Web Hosting</h2>
-                <p>
-                    You can easily find a web hosting company that offers the right mix of features and price for your applications.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301950">Learn more &raquo;</a>
-                </p>
-            </section>
-        </div>
+        <section class="mb-5">
+            <h2 class="section-title">Solar made personal</h2>
+            <p class="section-lead">From your first consultation to project handover, SolarSync keeps every step clear, efficient, and focused on your energy goals.</p>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                    <div class="card-solar">
+                        <div class="icon-box">&#8962;</div>
+                        <h3>For your home</h3>
+                        <p>Comfortable, reliable clean energy designed around your household.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-solar">
+                        <div class="icon-box">&#9635;</div>
+                        <h3>For your business</h3>
+                        <p>Reduce operating costs with solar systems built for commercial needs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-solar">
+                        <div class="icon-box">&#10003;</div>
+                        <h3>With confidence</h3>
+                        <p>Clear advice, quality installation, and support after your system is live.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="row align-items-center mb-5">
+            <div class="col-md-6">
+                <h2 class="section-title">A better energy choice</h2>
+                <p>Solar energy can lower electricity costs, reduce emissions, and provide more control over your energy future. Our team makes the process simple with honest guidance and dependable service.</p>
+                <a href="About.aspx" class="btn btn-outline-solar">Learn about SolarSync</a>
+            </div>
+            <div class="col-md-6 mt-4 mt-md-0">
+                <div class="card-solar">
+                    <h3>Ready to explore solar?</h3>
+                    <p>Use our quick calculator for an initial estimate, then contact us for a tailored conversation.</p>
+                    <a href="SolarCalculator.aspx" class="btn btn-solar">Try the calculator</a>
+                    <asp:LinkButton ID="DownloadButton" runat="server" CssClass="btn btn-link text-dark ms-2" OnClick="DownloadButton_Click">Download brochure</asp:LinkButton>
+                </div>
+            </div>
+        </section>
     </main>
-
 </asp:Content>
