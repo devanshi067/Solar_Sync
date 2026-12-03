@@ -13,7 +13,11 @@
     </asp:PlaceHolder>
 
     <webopt:bundlereference runat="server" path="~/Content/css" />
+<<<<<<< Updated upstream
     <link href="<%: ResolveUrl("~/Content/SolarSync.css") %>" rel="stylesheet" />
+=======
+    <link href="~/Content/SolarSync.css" rel="stylesheet" />
+>>>>>>> Stashed changes
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
 </head>
@@ -38,6 +42,7 @@
             </Scripts>
         </asp:ScriptManager>
 
+<<<<<<< Updated upstream
         <nav class="navbar navbar-expand-lg navbar-dark navbar-solar">
             <div class="container">
                 <a class="navbar-brand" runat="server" href="~/Default.aspx"><span class="brand-mark">Solar</span>Sync</a>
@@ -63,6 +68,26 @@
         <div class="container body-content">
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
+=======
+        <div class="dashboard-shell">
+            <aside class="sidebar">
+                <a class="brand" runat="server" href="~/Dashboard.aspx">SolarSync</a>
+                <nav class="nav flex-column">
+                    <a class="nav-link" runat="server" href="~/Dashboard.aspx">Dashboard</a>
+                    <a class="nav-link" runat="server" href="~/MyProjects.aspx">My Projects</a>
+                    <a class="nav-link" runat="server" href="~/ServiceRequest.aspx">Service Requests</a>
+                    <a class="nav-link" runat="server" href="~/Billing.aspx">Billing</a>
+                    <a class="nav-link" runat="server" href="~/Support.aspx">Support</a>
+                    <a class="nav-link" runat="server" href="~/Notifications.aspx">Notifications</a>
+                    <a class="nav-link" runat="server" href="~/Profile.aspx">Profile</a>
+                    <asp:LinkButton ID="LogoutButton" runat="server" CssClass="nav-link text-start border-0 bg-transparent" OnClick="LogoutButton_Click">Logout</asp:LinkButton>
+                </nav>
+            </aside>
+            <section class="dashboard-main">
+                <header class="topbar"><strong><%: Page.Title %></strong><span>Welcome, <asp:Literal ID="CustomerNameLiteral" runat="server" /></span></header>
+                <main class="content-area"><asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder></main>
+            </section>
+>>>>>>> Stashed changes
         </div>
         <footer class="site-footer">
             <div class="container d-md-flex justify-content-between">

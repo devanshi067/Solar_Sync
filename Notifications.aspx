@@ -1,0 +1,2 @@
+<%@ Page Title="Notifications" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Notifications.aspx.cs" Inherits="SolarSync.Notifications" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server"><h1 class="page-title">Notifications</h1><asp:Label ID="MessageLabel" runat="server" /><div class="card p-3"><asp:GridView ID="NotificationsGrid" runat="server" AutoGenerateColumns="false" DataKeyNames="NotificationID" CssClass="table" EmptyDataText="No notifications found." OnRowCommand="NotificationsGrid_RowCommand">
