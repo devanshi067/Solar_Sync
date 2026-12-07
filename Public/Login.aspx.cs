@@ -1,39 +1,125 @@
+
 using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Web.UI;
 using SolarSync.Common;
 
-namespace SolarSync.Public
+namespace SolarSync
 {
-    public partial class Login : System.Web.UI.Page
+    public partial class Login : Page
     {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack && string.Equals(Request.QueryString["registered"], "1", StringComparison.Ordinal))
+            {
+                StatusLabel.Text = "Registration complete. You can now log in.";
+                StatusLabel.CssClass = "d-block mt-3 text-success";
+            }
+        }
+
         protected void LoginButton_Click(object sender, EventArgs e)
         {
-            if (!Page.IsValid) return;
+            Page.Validate("Login");
 
-            const string sql = "SELECT u.UserID, u.Role, c.CustomerID, c.FullName FROM Users u INNER JOIN Customers c ON c.UserID = u.UserID WHERE u.Email = @Email AND u.Password = @Password AND u.Role = 'Customer'";
-            using (SqlConnection connection = DbHelper.GetConnection())
-            using (SqlCommand command = DbHelper.CreateCommand(connection, sql,
-                new SqlParameter("@Email", SqlDbType.NVarChar, 150) { Value = EmailTextBox.Text.Trim() },
-                new SqlParameter("@Password", SqlDbType.NVarChar, 200) { Value = PasswordTextBox.Text }))
+            if (!Page.IsValid)
+                return;
+
+            string selectedRole = AccountTypeDropDown.SelectedValue;
+            if (!string.Equals(selectedRole, "Customer", StringComparison.Ordinal) &&
+                !string.Equals(selectedRole, "Admin", StringComparison.Ordinal))
             {
-                connection.Open();
-                using (SqlDataReader reader = command.ExecuteReader())
-                {
-                    if (reader.Read())
-                    {
-                        Session["UserID"] = reader["UserID"];
-                        Session["CustomerID"] = reader["CustomerID"];
-                        Session["Role"] = reader["Role"];
-                        Session["CustomerName"] = reader["FullName"];
-                        Response.Redirect("~/Dashboard.aspx");
-                        return;
-                    }
-                }
+                ShowError("Select a valid account type.");
+                return;
             }
 
-            MessageLabel.Text = "Invalid customer email or password.";
-            MessageLabel.CssClass = "alert alert-danger d-block";
+            try
+            {
+                DataTable users = DbHelper.ExecuteTable(
+                    @"SELECT TOP 1 UserId, FullName, PasswordHash, Role
+                      FROM Users
+                      WHERE Email = @Email AND Role = @Role",
+                    new SqlParameter("@Email", SqlDbType.NVarChar, 150)
+                    {
+                        Value = EmailTextBox.Text.Trim()
+                    },
+                    new SqlParameter("@Role", SqlDbType.NVarChar, 40)
+                    {
+                        Value = selectedRole
+                    });
+
+                if (users.Rows.Count == 0)
+                {
+                    ShowError("Email, password, or account type is incorrect.");
+                    return;
+                }
+
+                DataRow user = users.Rows[0];
+
+                if (!DbHelper.VerifyPassword(
+                    PasswordTextBox.Text,
+                    Convert.ToString(user["PasswordHash"])))
+                {
+                    ShowError("Email, password, or account type is incorrect.");
+                    return;
+                }
+
+                string role = Convert.ToString(user["Role"]);
+                int userId = Convert.ToInt32(user["UserId"]);
+
+                Session.Clear();
+                Session["UserID"] = userId;
+                Session["FullName"] = Convert.ToString(user["FullName"]);
+                Session["Role"] = role;
+
+                if (string.Equals(role, "Customer",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    object customerId = DbHelper.ExecuteScalar(
+                        @"SELECT CustomerID
+                          FROM Customers
+                          WHERE UserID = @UserID",
+                        new SqlParameter("@UserID", userId));
+
+                    if (customerId == null ||
+                        customerId == DBNull.Value)
+                    {
+                        Session.Clear();
+                        ShowError("Customer account details were not found.");
+                        return;
+                    }
+
+                    Session["CustomerID"] = customerId;
+                    Session["CustomerName"] =
+                        Convert.ToString(user["FullName"]);
+
+                    Response.Redirect("~/Customer/Dashboard.aspx", false);
+                }
+                else if (string.Equals(role, "Admin",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    Session["AdminName"] = Convert.ToString(user["FullName"]);
+                    Response.Redirect("~/Admin/Dashboard.aspx", false);
+                }
+                else
+                {
+                    Session.Clear();
+                    ShowError("Your account role is not recognized.");
+                    return;
+                }
+
+                Context.ApplicationInstance.CompleteRequest();
+            }
+            catch (SqlException)
+            {
+                ShowError("Login is temporarily unavailable. Please try again.");
+            }
+        }
+
+        private void ShowError(string message)
+        {
+            StatusLabel.Text = message;
+            StatusLabel.CssClass = "d-block mt-3 text-danger";
         }
     }
 }
