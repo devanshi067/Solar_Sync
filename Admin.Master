@@ -1,0 +1,43 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="SolarSync.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> - SolarSync Admin</title>
+    <link href="<%: ResolveUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/Content/SolarSync.css") %>" rel="stylesheet" />
+</head>
+<body>
+    <form runat="server">
+        <header class="module-header">
+            <a class="navbar-brand" runat="server" href="~/Admin/Dashboard.aspx"><span class="brand-mark">Solar</span>Sync Admin</a>
+            <span class="module-welcome">Administration</span>
+        </header>
+        <div class="module-shell">
+            <aside class="module-sidebar" aria-label="Admin navigation">
+                <nav class="nav flex-column">
+                    <a class="nav-link" runat="server" href="~/Admin/Dashboard.aspx">Dashboard</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Customers.aspx">Customers</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Projects.aspx">Projects</a>
+                    <a class="nav-link" runat="server" href="~/Admin/SiteSurveys.aspx">Site Surveys</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Proposals.aspx">Proposals</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Installations.aspx">Installations</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Maintenance.aspx">Maintenance</a>
+                    <a class="nav-link" runat="server" href="~/Admin/ServiceRequests.aspx">Service Requests</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Warranty.aspx">Warranty</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Invoices.aspx">Invoices</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Notifications.aspx">Notifications</a>
+                    <a class="nav-link" runat="server" href="~/Admin/ContactEnquiries.aspx">Contact Enquiries</a>
+                    <a class="nav-link" runat="server" href="~/Admin/Reports.aspx">Reports</a>
+                    <asp:LinkButton ID="LogoutButton" runat="server" CssClass="nav-link text-start" OnClick="LogoutButton_Click">Logout</asp:LinkButton>
+                </nav>
+            </aside>
+            <main class="module-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+        <script src="<%: ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+    </form>
+</body>
+</html>
