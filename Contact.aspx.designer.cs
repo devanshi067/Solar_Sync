@@ -13,5 +13,18 @@ namespace SolarSync
 
     public partial class Contact
     {
+        protected global::System.Web.UI.WebControls.ValidationSummary ContactSummary;
+        protected global::System.Web.UI.WebControls.TextBox FullNameTextBox;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator FullNameRequired;
+        protected global::System.Web.UI.WebControls.TextBox EmailTextBox;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator EmailRequired;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator EmailFormat;
+        protected global::System.Web.UI.WebControls.TextBox PhoneTextBox;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator PhoneRequired;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator PhoneFormat;
+        protected global::System.Web.UI.WebControls.TextBox MessageTextBox;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator MessageRequired;
+        protected global::System.Web.UI.WebControls.Button SubmitButton;
+        protected global::System.Web.UI.WebControls.Label StatusLabel;
     }
 }

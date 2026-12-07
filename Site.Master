@@ -6,13 +6,14 @@
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - My ASP.NET Application</title>
+    <title><%: Page.Title %> - SolarSync</title>
 
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/bundles/modernizr") %>
     </asp:PlaceHolder>
 
     <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="<%: ResolveUrl("~/Content/SolarSync.css") %>" rel="stylesheet" />
     <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
 </head>
@@ -37,18 +38,24 @@
             </Scripts>
         </asp:ScriptManager>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-solar">
             <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">Application name</a>
+                <a class="navbar-brand" runat="server" href="~/Default.aspx"><span class="brand-mark">Solar</span>Sync</a>
                 <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Default.aspx">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About.aspx">About</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Services.aspx">Services</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/HowItWorks.aspx">How it works</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/SolarCalculator.aspx">Calculator</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/FAQ.aspx">FAQ</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact.aspx">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Login.aspx">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Logout.aspx">Logout</a></li>
                     </ul>
                 </div>
             </div>
@@ -56,11 +63,13 @@
         <div class="container body-content">
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
-            <hr />
-            <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - My ASP.NET Application</p>
-            </footer>
         </div>
+        <footer class="site-footer">
+            <div class="container d-md-flex justify-content-between">
+                <div><strong><span class="brand-mark">Solar</span>Sync</strong><br /><small>Smarter solar. Brighter futures.</small></div>
+                <div class="mt-3 mt-md-0"><a href="~/About.aspx" runat="server">About</a> &nbsp;|&nbsp; <a href="~/Contact.aspx" runat="server">Contact</a> &nbsp;|&nbsp; <span>&copy; <%: DateTime.Now.Year %></span></div>
+            </div>
+        </footer>
     </form>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
